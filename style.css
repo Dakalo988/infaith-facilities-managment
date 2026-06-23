@@ -86,6 +86,11 @@ body {
     margin: 0 auto;
     padding: 0 1.5rem;
 }
+@media (max-width: 576px) {
+    .container {
+        padding: 0 1rem;
+    }
+}
 
 /* --- Typography --- */
 h1, h2, h3, h4, h5, h6 {
@@ -213,7 +218,7 @@ strong {
     .grid-md-2 { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
-    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .grid-md-2 { grid-template-columns: 1fr; }
 }
 
 /* Section Header */
@@ -259,6 +264,11 @@ strong {
     box-shadow: var(--shadow-md);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
+}
+@media (max-width: 768px) {
+    .bg-card-glow {
+        padding: 1.5rem;
+    }
 }
 
 /* Badge */
@@ -418,6 +428,38 @@ strong {
     }
 }
 
+@media (max-width: 576px) {
+    .header-container {
+        padding: 0 1rem;
+    }
+    
+    .logo-image {
+        height: 40px;
+    }
+    
+    .header-actions {
+        gap: 0.5rem;
+    }
+    
+    #print-btn {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 8px;
+    }
+    
+    #print-btn .btn-text {
+        display: none;
+    }
+    
+    #print-btn svg {
+        margin: 0;
+        width: 18px;
+        height: 18px;
+    }
+}
+
 /* --- Hero Section Style --- */
 .hero-section {
     position: relative;
@@ -460,6 +502,16 @@ strong {
 .hero-btns {
     display: flex;
     gap: 1rem;
+}
+@media (max-width: 480px) {
+    .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem;
+    }
+    .hero-btns .btn {
+        width: 100%;
+    }
 }
 
 .hero-graphic {
@@ -535,6 +587,12 @@ strong {
     display: flex;
     gap: 2rem;
     margin-top: 2rem;
+}
+@media (max-width: 480px) {
+    .quick-facts {
+        flex-direction: column;
+        gap: 1.25rem;
+    }
 }
 
 .fact-item {
@@ -761,6 +819,15 @@ strong {
     margin-bottom: 0.5rem;
 }
 
+@media (max-width: 768px) {
+    .stats-card {
+        padding: 1.5rem;
+    }
+    .stats-percentage {
+        font-size: 3.5rem;
+    }
+}
+
 .stats-card h4 {
     margin-bottom: 0.75rem;
 }
@@ -896,6 +963,41 @@ strong {
     width: 100%;
 }
 
+@media (max-width: 768px) {
+    .org-chart-wrapper {
+        overflow-x: visible;
+        padding: 1.5rem 0;
+    }
+
+    .org-tree {
+        min-width: 0;
+    }
+
+    .org-mid-level, .org-branches {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .org-node {
+        position: relative;
+        max-width: 280px !important;
+        padding: 1rem 1.5rem;
+    }
+
+    .org-mid-level .org-node:not(:first-child)::before,
+    .org-branches .org-node:not(:first-child)::before {
+        content: '';
+        position: absolute;
+        top: -1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 1.5rem;
+        background-color: var(--color-border);
+    }
+}
+
 /* --- Leadership Section Style --- */
 .leader-card {
     background: var(--color-card-bg-solid);
@@ -945,11 +1047,19 @@ strong {
     line-height: 1.5;
 }
 
+@media (max-width: 992px) {
+    .leadership-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 768px) {
     .leader-card {
         flex-direction: column;
         align-items: center;
         text-align: center;
+        padding: 1.5rem;
+        gap: 1.25rem;
     }
 }
 
@@ -1023,9 +1133,9 @@ strong {
     word-break: break-all;
 }
 
-@media (max-width: 576px) {
+@media (max-width: 768px) {
     .contact-info-card {
-        padding: 2rem 1.5rem;
+        padding: 1.5rem;
     }
 }
 
@@ -1059,9 +1169,58 @@ strong {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: #25D366;
+    color: #ffffff;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+    z-index: 999;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background-color 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: #20ba5a;
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5), 0 0 15px rgba(37, 211, 102, 0.3);
+}
+
+.whatsapp-float svg {
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float:hover svg {
+    transform: rotate(10deg);
+}
+
+@media (max-width: 576px) {
+    .whatsapp-float {
+        bottom: 1.5rem;
+        right: 1.5rem;
+        width: 50px;
+        height: 50px;
+        box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    }
+    
+    .whatsapp-float svg {
+        width: 24px;
+        height: 24px;
+    }
+}
+
 /* ----------------------------------------------------------------
    PRINT MEDIA STYLES - PDF GENERATION OPTIMIZATION
----------------------------------------------------------------- */
+   ---------------------------------------------------------------- */
 @media print {
     /* Set page margins and dimensions for standard A4 */
     @page {
